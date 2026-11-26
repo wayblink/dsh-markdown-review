@@ -112,6 +112,7 @@ function PreviewDialog({ urls, file, t, onClose }) {
 }
 
 function PreviewAction({ actionUrl, t }) {
+  const trigger = useRef(null)
   const urls = useMemo(() => reviewUrls(actionUrl, document.baseURI), [actionUrl])
   const [loaded, setLoaded] = useState(null)
   const file = loaded?.url === urls?.diff ? loaded.file : null
@@ -131,8 +132,8 @@ function PreviewAction({ actionUrl, t }) {
   }, [urls])
   if (file === null || urls === null) return null
   return <span className="mdreview-action">
-    <button className="mdreview-launch" type="button" aria-haspopup="dialog" title={t('preview')} onClick={() => setOpen(true)}>{t('preview')}</button>
-    {open && <PreviewDialog key={urls.diff} urls={urls} file={file} t={t} onClose={() => setOpen(false)} />}
+    <button ref={trigger} className="mdreview-launch" type="button" aria-haspopup="dialog" title={t('preview')} onClick={() => setOpen(true)}>{t('preview')}</button>
+    {open && <PreviewDialog key={urls.diff} urls={urls} file={file} t={t} onClose={() => { setOpen(false); if (trigger.current?.isConnected) trigger.current.focus() }} />}
   </span>
 }
 
