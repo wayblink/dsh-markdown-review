@@ -1,0 +1,4 @@
+- insert:
+    - id: markdown-review
+      name: '@wayblink/dsh-markdown-review'
+      config: {}
